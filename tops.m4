@@ -386,6 +386,7 @@ docker run \
   -v ${HOME}/.terraformrc:/home/tops/.terraformrc:ro \
   -v ${HOME}/.terraform.d/plugin-cache:/home/tops/.terraform.d/plugin-cache \
   -v ${HOME}/.vault_password_file:/home/tops/.vault_password_file:ro \
+  -v ${HOME}/.vault_password_file_new:/home/tops/.vault_password_file_new:ro \
   -v ${HOME}/.crypt_password_file:/home/tops/.crypt_password_file:ro \
   -v ${HOME}/.vagrant.d:/home/tops/.vagrant.d \
   -v ${HOME}/.ansible/tmp:/home/tops/.ansible/tmp \
@@ -400,6 +401,7 @@ docker run \
   -v /tmp/tops:/tmp/tops \
   ${LIBVIRT_DOCKER_ARGS} \
   --device /dev/vboxdrv:/dev/vboxdrv \
+  --env ANSIBLE_VAULT_IDENTITY_LIST="new@~/.vault_password_file_new" \
   --env SSH_AUTH_SOCK=${MY_SSH_AUTH_SOCK} \
   --env PROMPT_COMMAND='history -a' \
   --env CONTAINER_NAME=${CONTAINER_NAME} \
