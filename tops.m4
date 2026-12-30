@@ -341,9 +341,11 @@ if [ -n "$LIBVIRT_GID_BUILD" ]; then LIBVIRT_BUILD_ARG="--build-arg LIBVIRT_GID=
 
   RUN mkdir -p ~/.ansible
 
+  # Install from GitHub: galaxy.ansible.com outages (HTTP 503) break the build.
+  # The two repos tag differently: ansible.utils prefixes its tags with "v".
   RUN ansible-galaxy collection install \
-        ansible.posix:==${ANSIBLE_POSIX_VERSION} \
-        ansible.utils:==${ANSIBLE_UTILS_VERSION}
+        git+https://github.com/ansible-collections/ansible.posix.git,${ANSIBLE_POSIX_VERSION} \
+        git+https://github.com/ansible-collections/ansible.utils.git,v${ANSIBLE_UTILS_VERSION}
 
   RUN steampipe plugin install steampipe && \
       steampipe plugin install aws
